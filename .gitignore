@@ -41,3 +41,9 @@ CellCounter_*.xml
 !data/allometry/*.csv
 !data/raw/huhuFlightMillMetaData.csv
 !data/raw/README.txt
+
+# Windows shortcuts
+*.lnk
+
+# Unrecoverable logger files (kept locally, not in the repository)
+data/raw/corrupted/
