@@ -18,8 +18,9 @@
 # renv.lock package versions. Outputs: output/revision/.
 # 10 Dec 2026: the 31 Jan 2022 data file was renamed 20220201.csv ->
 # 20220131.csv so it matches the metadata (original kept as
-# data/raw/superseded/20220201_v1.csv, not in the GitHub repository). The metadata
-# sheet itself is unchanged.
+# data/raw/superseded/20220201_v1.csv, not in the GitHub repository). The only change
+# to the metadata sheet is the corrected start times for 2 and 3 Feb 2022 (see
+# data/raw/README.txt), which no script uses.
 #
 # here::here() fixes its root when 'here' is first loaded. If you load 'here'
 # before setwd() into the project, add here::i_am("code/01_clean_flightmill.R").

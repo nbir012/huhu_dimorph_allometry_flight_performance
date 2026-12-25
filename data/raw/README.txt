@@ -16,4 +16,6 @@ Example:
 
 The data file for the 31 January 2022 trial (beetles 115–120) was originally saved as `20220201.csv`, the date the logger file was retrieved rather than the date the trial began. It has been renamed `20220131.csv` (December 2026) so that it matches the metadata. In the originally archived version these beetles were not matched to their flight records. The file's contents are unchanged; its first record is 2022-01-31 22:48:23. The original file is kept as `20220201_v1.csv` in `data/raw/superseded/` for reference; it is not included in the GitHub repository.
 
+The start times (`timeStart`) of the 2 and 3 February 2022 trials (beetles 49 and 121–131) were corrected in `huhuFlightMillMetaData.csv` (December 2026): 1135 is now 2335 and 1159 is now 2359. The first records in these files are 2022-02-03 00:00:33 and 2022-02-04 00:43:57. Start times are not used in the analysis.
+
 Three files accounting for 4 nights were corrupted and unable to be retrieved. These are saved in a zip file in `data/raw/corrupted/` for posterity; it is not included in the GitHub repository.
