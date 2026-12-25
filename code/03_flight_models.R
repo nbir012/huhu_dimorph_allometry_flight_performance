@@ -22,6 +22,7 @@ library(tidyverse)
 library(here)
 library(patchwork)
 library(performance)
+loadNamespace("see")  # needed by check_model(); named here so renv records it
 
 
 # ----------------------------------------------------------------------------

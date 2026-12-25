@@ -14,6 +14,6 @@ Example:
 
 ### Data corrections
 
-The data file for the 31 January 2022 trial (beetles 115–120) was originally saved as `20220201.csv`, the date the logger file was retrieved rather than the date the trial began. It has been renamed `20220131.csv` (December 2026) so that it matches the metadata. In the originally archived version these beetles were not matched to their flight records. The file's contents are unchanged; its first record is 2022-01-31 22:48:23. The original file is kept in `data/raw/superseded/` for reference.
+The data file for the 31 January 2022 trial (beetles 115–120) was originally saved as `20220201.csv`, the date the logger file was retrieved rather than the date the trial began. It has been renamed `20220131.csv` (December 2026) so that it matches the metadata. In the originally archived version these beetles were not matched to their flight records. The file's contents are unchanged; its first record is 2022-01-31 22:48:23. The original file is kept as `20220201_v1.csv` in `data/raw/superseded/` for reference; it is not included in the GitHub repository.
 
-Three files accounting for 4 nights were corrupted and unable to be retrieved. These are saved in a zip file in corrupted/ for posterity.
+Three files accounting for 4 nights were corrupted and unable to be retrieved. These are saved in a zip file in `data/raw/corrupted/` for posterity; it is not included in the GitHub repository.

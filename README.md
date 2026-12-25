@@ -33,6 +33,7 @@ The raw flight-mill CSV files, morphological measurements, and metadata required
   - `report` (version 0.6.4; Makowski D et al.)
   - `rptR` (version 0.9.24; Stoffel M et al.)
   - `rstatix` (version 1.1.0; Kassambara A)
+  - `see` (version 0.15.0; Lüdecke D et al.)
   - `stringr` (version 1.6.0; Wickham H)
   - `tibble` (version 3.3.1; Müller K et al.)
   - `tidyr` (version 1.3.2; Wickham H et al.)
@@ -153,8 +154,8 @@ project/
 │   ├── df_flightmill_output.RDS         (created by 01_clean_flightmill.R)
 │   ├── raw/
 │   │   ├── csvFiles/                    (nightly flight-mill CSVs)
-│   │   ├── corrupted/                   (the three unrecoverable logger files, zipped)
-│   │   ├── superseded/                  (original 20220201.csv, before renaming)
+│   │   ├── corrupted/                   (three unrecoverable logger files, zipped; not in the GitHub repository)
+│   │   ├── superseded/                  (20220201_v1.csv, the original of 20220131.csv; not in the GitHub repository)
 │   │   ├── huhuFlightMillMetaData.csv
 │   │   └── README.txt                   (how the flight-mill files were made, their format, and corrections)
 │   └── allometry/

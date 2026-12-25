@@ -14,12 +14,12 @@
 #   all_data_df, mill_dimensions, df_flightmill_output   (01)
 #   allometrySlopeWide                                     (02)
 #
-# STATUS: executed end-to-end on 30 Nov 2026 against the local project copy
-# (corrected metadata), R 4.5.3, current CRAN package versions (not the
-# renv.lock versions). Outputs: output/revision/.
+# STATUS: scripts 01-06 executed end-to-end on 25 Dec 2026 with R 4.6.2 and the
+# renv.lock package versions. Outputs: output/revision/.
 # 10 Dec 2026: the 31 Jan 2022 data file was renamed 20220201.csv ->
-# 20220131.csv so it matches the metadata (original kept in
-# data/raw/superseded/). The metadata sheet itself is unchanged.
+# 20220131.csv so it matches the metadata (original kept as
+# data/raw/superseded/20220201_v1.csv, not in the GitHub repository). The metadata
+# sheet itself is unchanged.
 #
 # here::here() fixes its root when 'here' is first loaded. If you load 'here'
 # before setwd() into the project, add here::i_am("code/01_clean_flightmill.R").
