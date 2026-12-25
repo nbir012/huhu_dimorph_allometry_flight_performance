@@ -1,6 +1,8 @@
 library(tidyverse)
 library(rptR)
 
+set.seed(1001)
+
 dat <- read_csv(here::here("data", "allometry", "repeatabilityLong.csv"))
 
 traits <- c(

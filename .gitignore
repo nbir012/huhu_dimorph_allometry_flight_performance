@@ -36,3 +36,8 @@ CellCounter_*.xml
 # Old/backup data files
 *_old.RDS
 *_backup.*
+
+# Small data files to add to repo (negated below)
+!data/allometry/*.csv
+!data/raw/huhuFlightMillMetaData.csv
+!data/raw/README.txt

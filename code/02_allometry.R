@@ -1,8 +1,8 @@
 # ============================================================================
 # 02_allometry.R
 #
-# Sexual dimorphism (Table 1) and trait allometry (Table 2, Figure 3) for
-# Prionoplus reticularis.
+# Sexual dimorphism (Table 1) and trait allometry (Figure 3) for
+# Prionoplus reticularis. Table 2 is fitted in 04_revision_analyses.R.
 #
 # Reads:
 #   - data/df_flightmill_output.RDS (from 01_clean_flightmill.R)
@@ -11,17 +11,15 @@
 #   - data/allometry/measurements.csv
 #
 # Outputs:
-#   - output/dimorph_summary_table.csv  (Table 1, descriptives)
-#   - output/dimorph_stats_table.csv    (Table 1, t-test results)
 #   - output/plot_dimorph.png           (Figure 3)
-#   - output/allometry_slopes.csv       (Table 2)
+#   - `dimorph_summary_table` and `dimorph_stats_table` (kept in memory;
+#     05_tables.R builds Table 1 from them)
 # ============================================================================
 
 # Packages --------------------------------------------------------------------
 
 library(here)
 library(tidyverse)
-library(smatr)
 library(patchwork)
 
 
@@ -131,24 +129,12 @@ dimorph_summary_table <- df_allometry_long |>
     .groups = "drop"
   )
 
-write.csv(
-  dimorph_summary_table,
-  file = here::here("output", "dimorph_summary_table.csv"),
-  row.names = FALSE
-)
-
 dimorph_stats_table <- df_allometry_long |>
   filter(!grepl("^(lengthF[1-8]|lengthPedicel|lengthScape)$", measurement)) |>
   group_by(measurement) |>
   rstatix::t_test(mm ~ sex) |>
   rstatix::adjust_pvalue(method = "BH") |>
   rstatix::add_significance()
-
-write.csv(
-  dimorph_stats_table,
-  file = here::here("output", "dimorph_stats_table.csv"),
-  row.names = FALSE
-)
 
 
 # ----------------------------------------------------------------------------
@@ -220,82 +206,4 @@ ggsave(
   width = 10,
   height = 6.5,
   dpi = "retina"
-)
-
-
-# ----------------------------------------------------------------------------
-# Table 2: OLS slopes on log10-transformed traits vs pronotum width
-#
-# For each trait, fit sma() with slope.test = 1 or 0 (i.e. isometry depending on dimension) on log-log
-# axes for males and females separately. The smatr summary gives the slope,
-# its CI, r^2 against the null of no correlation, and the test statistic for
-# slope = 1 or 0.
-#
-# Wing area is square-root transformed first so that the isometric
-# expectation against a linear body-size measure is slope = 1.
-# ----------------------------------------------------------------------------
-
-# Traits and the column name to use for the fit (sqrt-transformed for area).
-# Traits, the column name to use for the fit (sqrt-transformed for area),
-# and the isometric expectation slope:
-#   - Linear traits (lengths)     : slope = 1
-#   - sqrt(wing area)             : slope = 1 (because sqrt(area) has dim length)
-#   - Wing aspect ratio (dimensionless ratio): slope = 0
-#   - Wing loading (mass/area, ~length^1)    : slope = 1
-traits <- tibble::tribble(
-  ~trait              , ~column               , ~iso_slope ,
-  "lengthAntenna"     , "lengthAntenna"       ,          1 ,
-  "lengthF9"          , "lengthF9"            ,          1 ,
-  "lengthFemur"       , "lengthFemur"         ,          1 ,
-  "lengthTibia"       , "lengthTibia"         ,          1 ,
-  "lengthWing"        , "lengthWing"          ,          1 ,
-  "areaWing_sqrt"     , "sqrt_wing_area"      ,          1 ,
-  "wing_aspect_ratio" , "wing_aspect_ratio"   ,          0 ,
-  "wing_loading"      , "wing_loading_mg_mm2" ,          1
-)
-
-fit_sma_one <- function(trait, column, iso_slope, sex_filter, data) {
-  d <- data |> filter(sex == sex_filter)
-  fml <- as.formula(paste0("`", column, "` ~ widthPronotum"))
-  fit <- smatr::sma(
-    fml,
-    data = d,
-    slope.test = iso_slope,
-    na.action = na.omit,
-    log = "xy",
-    method = "OLS"
-  )
-
-  # smatr returns coefficients as a 2-row data frame: row 1 = elevation
-  # (intercept), row 2 = slope; column 1 = estimate, columns 2-3 = lower
-  # and upper CI bounds. Index numerically so column-name changes between
-  # smatr versions don't silently return NA.
-  co <- fit$coef[[1]]
-  st <- fit$slopetest[[1]]
-  tibble(
-    trait = trait,
-    sex = sex_filter,
-    n = fit$n[[1]],
-    intercept = co[1, 1],
-    slope = co[2, 1],
-    slope_lo = co[2, 2],
-    slope_hi = co[2, 3],
-    r2 = fit$r2[[1]],
-    p_r2 = fit$pval[[1]],
-    iso_slope = iso_slope,
-    r_vs_iso = st$r,
-    p_vs_iso = st$p
-  )
-}
-
-allometry_slopes <- traits |>
-  crossing(sex = c("m", "f")) |>
-  pmap_dfr(\(trait, column, iso_slope, sex) {
-    fit_sma_one(trait, column, iso_slope, sex, allometrySlopeWide)
-  })
-
-write.csv(
-  allometry_slopes,
-  file = here::here("output", "allometry_slopes.csv"),
-  row.names = FALSE
 )

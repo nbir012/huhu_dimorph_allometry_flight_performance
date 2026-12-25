@@ -13,7 +13,7 @@
 # Cleaning steps follow the Methods section "Data Processing":
 #   - drop date stamps outside the experimentation window
 #   - group by date-time, summarise to revolutions per second
-#   - filter out rps > 3 (double the observed video maximum of 1.6 rps)
+#   - filter out rps > 3 (double the observed video maximum of 1.6 rps, rounded down to 3)
 # ============================================================================
 
 # Packages --------------------------------------------------------------------
@@ -56,7 +56,10 @@ metadata <- read.csv(
 )[, c("millID", "fileName", "iD", "sex")] |>
   # Beetle 133 has no sex recorded in metadata. Excluded here to keep
   # downstream sex-based analyses clean (no empty third group in tests).
-  dplyr::filter(sex %in% c("m", "f"))
+  dplyr::filter(sex %in% c("m", "f")) |>
+  # Beetles 1 and 2 were flown on the first night (21 Nov 2021) only to test
+  # the apparatus; they are pilot beetles, not part of the study (Dec 2026).
+  dplyr::filter(!iD %in% c(1, 2))
 
 all_data_df <- inner_join(millData, metadata, by = c("fileName", "millID"))
 
@@ -76,12 +79,16 @@ mill_dimensions <- data.frame(
 
 # Drop rows outside the experimental window (a few stray timestamps from
 # clock-reset events) and summarise to revolutions per second.
+# The window filter is applied before grouping: results are identical to
+# filtering within groups, but much faster (Dec 2026 revision).
+
+win_start <- as.POSIXct("2021-11-22 14:43:35")
+win_end <- as.POSIXct("2022-02-06 22:14:17")
 
 all_data_tidy <- all_data_df |>
   select(millID, iD, sex, dateTime) |>
+  filter(dateTime >= win_start, dateTime <= win_end) |>
   group_by(millID, iD, sex, dateTime) |>
-  filter(dateTime <= as.POSIXct("2022-02-06 22:14:17")) |>
-  filter(dateTime >= as.POSIXct("2021-11-22 14:43:35")) |>
   summarise(revolutions = n(), .groups = "drop_last") |>
   # Maximum observed rps from video was 1.6; we use 3 as a generous upper
   # bound, above which the magnet has likely come to rest on the sensor.
